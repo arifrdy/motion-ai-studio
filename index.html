@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0F0F0F">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Motion AI Studio</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="ikon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700;800&display=swap">
+  <link rel="stylesheet" href="css/style.css?v=1.0.0">
+  <script src="js/config.js?v=1.0.0"></script>
+  <script defer src="js/ikon.js?v=1.0.0"></script>
+  <script defer src="js/inti.js?v=1.0.0"></script>
+  <script defer src="js/ai-setup.js?v=1.0.0"></script>
+  <script defer src="js/app.js?v=1.0.0"></script>
+</head>
+<body>
+  <div class="bilah-muat" aria-hidden="true"></div>
+
+  <!-- Layar masuk -->
+  <main id="masuk" class="masuk">
+    <div class="masuk-kartu">
+      <div class="logo besar"><span class="logo-ikon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3Z"/><path d="m6.2 5.3 3.1 3.9"/><path d="m12.4 3.4 3.1 4"/><path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg></span><span><b>Motion AI Studio</b><small>9:16 Video Studio</small></span></div>
+      <h1>Masuk ke studio</h1>
+      <p class="teks2">Aplikasi pribadi. Masukkan sandi akses dari Log eksekusi <code>setupAppEnvironment</code>.</p>
+      <form id="formMasuk" autocomplete="on">
+        <label class="lbl" for="inSandi">Sandi akses</label>
+        <input id="inSandi" class="input" type="password" autocomplete="current-password" required>
+        <p id="masukPesan" class="pesan-galat" hidden></p>
+        <button id="btnMasuk" class="btn utama raksasa" type="submit" data-sibuk="Masuk…">Masuk</button>
+      </form>
+    </div>
+  </main>
+
+  <!-- Aplikasi -->
+  <div id="app" class="app" hidden>
+    <aside class="sisi">
+      <a class="logo" href="#/dashboard"><span class="logo-ikon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3Z"/><path d="m6.2 5.3 3.1 3.9"/><path d="m12.4 3.4 3.1 4"/><path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg></span><span><b>Motion AI Studio</b><small>9:16 Video Studio</small></span></a>
+      <nav class="nav" aria-label="Menu utama">
+        <a href="#/dashboard" data-menu="dashboard"><span data-ic="grid"></span>Dashboard</a>
+        <a href="#/proyek" data-menu="proyek"><span data-ic="folder"></span>Projects</a>
+        <a href="#/buat" data-menu="buat"><span data-ic="plus"></span>Create New</a>
+        <a href="#/skrip" data-menu="skrip"><span data-ic="skrip"></span>Script Editor</a>
+        <a href="#/aset" data-menu="aset"><span data-ic="aset"></span>Assets</a>
+        <a href="#/pengaturan" data-menu="pengaturan"><span data-ic="gear"></span>Settings</a>
+      </nav>
+      <div class="sisi-bawah">
+        <a class="kartu-cta" href="#/buat"><span class="cta-ikon" data-ic="kilau"></span>Create Something Amazing →</a>
+        <button id="btnKeluar" class="btn hantu lebar"><span data-ic="keluar"></span>Keluar</button>
+      </div>
+    </aside>
+    <div class="kolom-utama">
+      <header class="atas">
+        <a class="logo hp" href="#/dashboard"><span class="logo-ikon kecil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3Z"/><path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg></span></a>
+        <h1 id="judulHal">Dashboard</h1>
+        <label class="cari"><span data-ic="cari"></span><input id="cariGlobal" type="search" placeholder="Cari proyek…" aria-label="Cari proyek"></label>
+        <button id="btnLonceng" class="btn ikon" aria-label="Notifikasi"><span data-ic="lonceng"></span><i id="titikLonceng" class="titik" hidden></i></button>
+        <a id="avatar" class="avatar" href="#/pengaturan?tab=akun">K</a>
+      </header>
+      <div id="pitaSiap" class="pita" hidden></div>
+      <main id="isi" class="isi" tabindex="-1"></main>
+    </div>
+    <nav class="nav-bawah" aria-label="Menu bawah">
+      <a href="#/dashboard" data-menu="dashboard"><span data-ic="rumah"></span>Home</a>
+      <a href="#/proyek" data-menu="proyek"><span data-ic="folder"></span>Projects</a>
+      <a href="#/buat" data-menu="buat" class="tengah"><span data-ic="plus"></span>Create</a>
+      <a href="#/aset" data-menu="aset"><span data-ic="aset"></span>Assets</a>
+      <a href="#/pengaturan" data-menu="pengaturan"><span data-ic="gear"></span>Settings</a>
+    </nav>
+  </div>
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      document.querySelectorAll('[data-ic]').forEach(function (s) { s.outerHTML = ic(s.getAttribute('data-ic'), s.className); });
+      if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(function () { });
+    });
+  </script>
+</body>
+</html>

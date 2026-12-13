@@ -1,0 +1,11 @@
+{
+  "name": "Motion AI Studio",
+  "short_name": "Motion AI",
+  "description": "Studio pribadi pembuat video motion AI 9:16 untuk TikTok & YouTube Shorts",
+  "start_url": "./#/dashboard",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0F0F0F",
+  "theme_color": "#0F0F0F",
+  "icons": [{ "src": "ikon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}
