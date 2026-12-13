@@ -1,6 +1,6 @@
 /* Service worker: aset statis cache-dulu + segarkan di latar. API GAS TIDAK pernah di-cache. Naikkan VERSI tiap rilis. */
-var VERSI = 'mas-1.0.0';
-var ASET = ['./', 'index.html', 'css/style.css?v=1.0.0', 'js/config.js?v=1.0.0', 'js/ikon.js?v=1.0.0', 'js/inti.js?v=1.0.0', 'js/ai-setup.js?v=1.0.0', 'js/app.js?v=1.0.0', 'ikon.svg', 'manifest.json'];
+var VERSI = 'mas-1.0.1';
+var ASET = ['./', 'index.html', 'css/style.css?v=1.0.1', 'js/config.js?v=1.0.1', 'js/ikon.js?v=1.0.1', 'js/inti.js?v=1.0.1', 'js/ai-setup.js?v=1.0.1', 'js/app.js?v=1.0.1', 'ikon.svg', 'manifest.json'];
 self.addEventListener('install', function (e) { e.waitUntil(caches.open(VERSI).then(function (c) { return c.addAll(ASET); }).then(function () { return self.skipWaiting(); })); });
 self.addEventListener('activate', function (e) { e.waitUntil(caches.keys().then(function (ks) { return Promise.all(ks.filter(function (k) { return k !== VERSI; }).map(function (k) { return caches.delete(k); })); }).then(function () { return self.clients.claim(); })); });
 self.addEventListener('fetch', function (e) {

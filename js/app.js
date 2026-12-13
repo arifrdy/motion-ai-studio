@@ -486,6 +486,7 @@ Router.daftar('pengaturan', {
   render: function (ctx) {
     return Promise.all([Q('pengaturan.get', {}), Q('rahasia.list', {})]).then(function (h) {
       if (ctx.basi()) return;
+      if (!h[0] || !h[1]) throw new Error('Data pengaturan tidak terbaca dari server. Tekan Coba lagi.');
       var pg = h[0], set = pg.setting, rh = h[1], tab = HST.tabSet = ctx.q.tab || HST.tabSet || 'media';
       var TAB = [['media', 'kunci', 'Layanan Media'], ['ai', 'kilau', 'Penyedia AI'], ['suara', 'suara', 'Suara'], ['video', 'film', 'Gambar & Video'], ['akun', 'gembok', 'Akun & Penyimpanan']];
       var isi = '';
@@ -515,7 +516,7 @@ Router.daftar('pengaturan', {
       if (tab === 'akun') isi = '<div class="dua-kolom"><section class="kartu"><div class="kartu-k"><h2>Google Workspace Storage</h2>' + ic('awan', 'kuning') + '</div>' +
         '<label class="lbl">Google Sheets Database</label><div class="baris-input"><input class="input mono" readonly value="' + esc(pg.sheetId) + '"><a class="btn kecil" href="' + esc(pg.sheetUrl) + '" target="_blank" rel="noopener">Buka ' + ic('luar') + '</a></div>' +
         '<label class="lbl">Folder Drive</label><div class="baris-input"><input class="input mono" readonly value="/Motion AI Studio/"><a class="btn kecil" href="' + esc(pg.folderUrl) + '" target="_blank" rel="noopener">Buka ' + ic('luar') + '</a></div>' +
-        '<div class="status-kotak ' + (pg.pemicu ? 'ok' : 'warn') + '"><small>Pemicu berkala & LockService</small><b>' + (pg.pemicu ? '● Sehat · pemicu 5 menit aktif' : '● Pemicu belum aktif — jalankan pasangPemicu di Apps Script') + '</b><small>Server v' + esc(pg.versi) + ' · respons terakhir ' + API.lastMs + ' ms</small></div></section>' +
+        '<div class="status-kotak ' + (pg.pemicu > 0 ? 'ok' : 'warn') + '"><small>Pemicu berkala & LockService</small><b>' + (pg.pemicu > 0 ? '● Sehat · pemicu 5 menit aktif' : pg.pemicu < 0 ? '● Izin pemicu belum diberikan — jalankan pasangPemicu di Apps Script lalu izinkan' : '● Pemicu belum aktif — jalankan pasangPemicu di Apps Script') + '</b><small>Server v' + esc(pg.versi) + ' · respons terakhir ' + API.lastMs + ' ms</small></div></section>' +
         '<section class="kartu"><h2>Akun</h2><label class="lbl">Nama kreator</label><div class="baris-input"><input class="input" data-set="NAMA_KREATOR" value="' + esc(set.NAMA_KREATOR) + '"><button class="btn kecil utama" data-aksi="simpanSet">Simpan</button></div>' +
         '<h3 class="sela">Ganti sandi akses</h3><input class="input" type="password" id="sLama" placeholder="Sandi lama" autocomplete="current-password"><input class="input" type="password" id="sBaru" placeholder="Sandi baru (min. 8, huruf + angka)" autocomplete="new-password">' +
         '<div class="baris-tombol"><button class="btn" data-aksi="gantiSandi">' + ic('gembok') + 'Ganti sandi</button><button class="btn merah-garis" data-aksi="keluarSemua">' + ic('keluar') + 'Keluarkan semua perangkat</button></div></section></div>';

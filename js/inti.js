@@ -4,7 +4,7 @@
    epoch tulis, batch per tik, prefetch, sessionStorage) · Sesi (token + boot tersimpan) · Router instan · UI.
    ===================================================================== */
 var CFG = window.CONFIG || {};
-var APP_VERSI = '1.0.0';
+var APP_VERSI = '1.0.1';
 function $(s, r) { return (r || document).querySelector(s); }
 function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -143,18 +143,22 @@ var Data = {
   },
   intip: function (a, p) { var e = this.c[this.kunci(a, p)]; return e ? e.d : null; },
   _jaringan: function (a, p, k, latar) {
-    var self = this, ep = this.epoch;
-    if (this.inflight[k]) return this.inflight[k];
-    var pr = this._antre(a, p, latar).then(function (d) {
-      delete self.inflight[k];
-      if (ep !== self.epoch && latar) return d;
-      var lama = self.c[k], h = hashData(d);
-      self.c[k] = { d: d, t: Date.now(), h: h };
-      self.simpanSesi();
-      if (latar && lama && lama.h !== h && self.dipakai[k]) Router.segarkanDiam();
-      return d;
-    }, function (er) { delete self.inflight[k]; if (latar) return null; throw er; });
-    this.inflight[k] = pr; return pr;
+    var self = this, ep = this.epoch, pr = this.inflight[k];
+    if (!pr) {
+      pr = this._antre(a, p, latar).then(function (d) {
+        delete self.inflight[k];
+        if (ep !== self.epoch && latar) return d;
+        var lama = self.c[k], h = hashData(d);
+        self.c[k] = { d: d, t: Date.now(), h: h };
+        self.simpanSesi();
+        if (latar && lama && lama.h !== h && self.dipakai[k]) Router.segarkanDiam();
+        return d;
+      }, function (er) { delete self.inflight[k]; throw er; });
+      this.inflight[k] = pr;
+    }
+    // Pemanggil latar (prefetch/revalidasi) boleh diam saat gagal; pemanggil halaman selalu menerima galat aslinya,
+    // walau ia menumpang pada permintaan latar yang sedang berjalan (perbaikan v1.0.1).
+    return latar ? pr.catch(function () { return null; }) : pr;
   },
   _antre: function (a, p, diam) {
     var self = this;
